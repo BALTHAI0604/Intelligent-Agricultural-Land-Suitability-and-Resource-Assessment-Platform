@@ -1,0 +1,1 @@
+# Intelligent-Agricultural-Land-Suitability-and-Resource-Assessment-Platform
