@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-cream text-leaf-900 font-sans antialiased;
+}
+
+/* Noto Sans Tamil is loaded from Google Fonts in index.html; ensure Tamil text
+   always uses a Tamil-capable font even if the Latin font loads first. */
+:lang(ta) {
+  font-family: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-leaf-600 text-white shadow-soft hover:bg-leaf-700 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-white text-leaf-700 ring-1 ring-leaf-200 hover:bg-leaf-50;
+  }
+  .btn-sun {
+    @apply btn bg-sun text-leaf-900 shadow-soft hover:brightness-95 active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-leaf-700 hover:bg-leaf-100;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-card ring-1 ring-leaf-100;
+  }
+  .card-hover {
+    @apply card transition-transform duration-200 hover:-translate-y-1 hover:shadow-soft;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-leaf-800;
+  }
+  .input {
+    @apply w-full rounded-xl border border-leaf-200 bg-white px-3.5 py-2.5 text-sm text-leaf-900 placeholder:text-leaf-300 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-200;
+  }
+  .select {
+    @apply input appearance-none bg-white;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .badge-green {
+    @apply badge bg-leaf-100 text-leaf-700;
+  }
+  .badge-orange {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+  .badge-red {
+    @apply badge bg-red-100 text-red-700;
+  }
+  .badge-blue {
+    @apply badge bg-sky-100 text-sky-800;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-leaf-900 sm:text-3xl;
+  }
+  .section-subtitle {
+    @apply mt-2 max-w-2xl text-sm text-leaf-600 sm:text-base;
+  }
+  .link {
+    @apply font-semibold text-leaf-700 underline-offset-2 hover:text-leaf-900 hover:underline;
+  }
+}
+
+/* Leaflet tweaks */
+.leaflet-container {
+  @apply rounded-2xl;
+  font-family: inherit;
+  z-index: 0;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-leaf-200;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-leaf-300;
+}

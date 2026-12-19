@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+
+# Node
+node_modules/
+dist/
+.vite/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+
+# ML / runtime
+# The trained model and metadata are committed on purpose so Railway can serve
+# predictions without retraining. Retrain with: python train_model.py
+backend/app/ml_model/.cache/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+
+# Misc
+*.sqlite
+*.db
