@@ -16,7 +16,11 @@ A bilingual (Tamil / English), full-stack decision-support platform for farmers,
 | 📄 PDF | Playwright + Chromium, embedded Noto Sans Tamil |
 | 🌐 i18n | Tamil (default) and English with instant switching |
 
-> **Note:** No screenshots are stored in this repository; use the live app or [`docs/project_documentation.md`](docs/project_documentation.md) for visual evidence.
+### Screenshots
+
+| Home | Farmer Dashboard (English) | Land Management (English) | Farmer Dashboard (Tamil) |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Dashboard (English)](docs/screenshots/dashboard_en.png) | ![Land Management (English)](docs/screenshots/lands_en.png) | ![Dashboard (Tamil)](docs/screenshots/dashboard_ta.png) |
 
 ### Tech stack badges
 
@@ -186,13 +190,15 @@ Agriculture_Platform/
 │   ├── .env.example
 │   ├── alembic.ini
 │   ├── requirements.txt
+│   ├── Dockerfile                 # container image for Railway
 │   └── train_model.py
 ├── dataset/
 │   ├── crop_recommendation.csv   # 2200 rows, 22 crops
 │   └── README.md                 # source, usage and limitations
 ├── docs/
 │   ├── deployment_guide.md
-│   └── project_documentation.md
+│   ├── project_documentation.md
+│   └── screenshots/              # README screenshots (home, dashboard, land management)
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -208,7 +214,9 @@ Agriculture_Platform/
 │   │   ├── i18n.js
 │   │   └── main.jsx
 │   ├── .env.example
+│   ├── .dockerignore
 │   ├── package.json
+│   ├── Dockerfile                 # container image for Railway
 │   └── vite.config.js
 ├── .gitignore
 ├── README.md

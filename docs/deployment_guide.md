@@ -42,6 +42,17 @@ git push -u origin main
 
 ---
 
+## Docker alternative
+
+The repository also contains container images that Railway can build and deploy from:
+
+- `backend/Dockerfile` — Python 3.11 slim, installs `requirements.txt`, installs Playwright Chromium, copies `app/` (ML model + Tamil font) and `alembic/`, then runs `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000`.
+- `frontend/Dockerfile` — Node 20 slim, runs `npm ci`, builds with `npm run build` (using the `VITE_API_URL` build arg), and serves `dist` with `serve -s` (SPA fallback).
+
+To deploy a service from a Dockerfile in Railway: create a service from the GitHub repo, set **Root Directory** to `backend` (or `frontend`), and choose **Docker** as the deployment type instead of the default build-from-source. The environment variables are the same as in the dashboard-based steps below.
+
+---
+
 ## 1. Deploy on Railway
 
 ### 1.1 Create the PostgreSQL service
