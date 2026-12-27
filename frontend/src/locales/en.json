@@ -31,6 +31,7 @@
     "common": {
         "loading": "Loading…",
         "save": "Save",
+        "saveLand": "Save Land",
         "saving": "Saving…",
         "cancel": "Cancel",
         "edit": "Edit",
@@ -71,7 +72,7 @@
         "unknown": "Unknown",
         "reset": "Reset",
         "viewDetails": "View details",
-        "goToDashboard": "Go to dashboard",
+        "goToDashboard": "Go to Dashboard",
         "learnMore": "Learn more",
         "getStarted": "Get started",
         "manage": "Manage",

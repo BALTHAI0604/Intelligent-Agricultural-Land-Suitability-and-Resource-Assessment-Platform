@@ -82,6 +82,18 @@ body {
   }
 }
 
+/* Highlight form fields that failed validation */
+.field-invalid .input,
+.field-invalid .select {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+.field-invalid .input:focus,
+.field-invalid .select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
 /* Leaflet tweaks */
 .leaflet-container {
   @apply rounded-2xl;

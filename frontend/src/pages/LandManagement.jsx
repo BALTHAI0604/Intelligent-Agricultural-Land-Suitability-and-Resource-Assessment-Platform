@@ -1,5 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   MapContainer,
@@ -48,7 +48,8 @@ const EMPTY_FORM = {
 export default function LandManagement() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === "en" ? "en" : "ta";
-  const { lands, loading, refresh } = useLands();
+  const navigate = useNavigate();
+  const { lands, loading, refresh, setActiveLandId } = useLands();
   const { success, error: toastError } = useToast();
 
   const [meta, setMeta] = useState(null);
@@ -99,22 +100,31 @@ export default function LandManagement() {
 
   const validate = () => {
     const next = {};
-    if (!form.land_name.trim()) next.land_name = t("errors.requiredField");
-    if (!form.district) next.district = t("errors.requiredField");
-    if (!form.taluk.trim()) next.taluk = t("errors.requiredField");
-    if (!form.village.trim()) next.village = t("errors.requiredField");
-    if (!form.land_area || Number(form.land_area) <= 0) next.land_area = t("errors.requiredField");
+    if (!form.land_name.trim()) next.land_name = "errors.requiredField";
+    if (!form.state.trim()) next.state = "errors.requiredField";
+    if (!form.district) next.district = "errors.requiredField";
+    if (!form.taluk.trim()) next.taluk = "errors.requiredField";
+    if (!form.village.trim()) next.village = "errors.requiredField";
+    if (!form.land_area || Number(form.land_area) <= 0) next.land_area = "errors.requiredField";
+    if (!form.soil_type) next.soil_type = "errors.requiredField";
+    if (!form.irrigation_source) next.irrigation_source = "errors.requiredField";
     const lat = Number(form.latitude);
     const lon = Number(form.longitude);
-    if (form.latitude === "" || Number.isNaN(lat) || lat < -90 || lat > 90) next.latitude = t("errors.requiredField");
-    if (form.longitude === "" || Number.isNaN(lon) || lon < -180 || lon > 180) next.longitude = t("errors.requiredField");
+    if (form.latitude === "" || Number.isNaN(lat) || lat < -90 || lat > 90) next.latitude = "errors.requiredField";
+    if (form.longitude === "" || Number.isNaN(lon) || lon < -180 || lon > 180) next.longitude = "errors.requiredField";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      requestAnimationFrame(() => {
+        const first = document.querySelector('[data-invalid="true"]');
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      return;
+    }
     const payload = {
       land_name: form.land_name.trim(),
       state: form.state.trim() || "Tamil Nadu",
@@ -133,11 +143,15 @@ export default function LandManagement() {
     };
     setSaving(true);
     try {
-      if (editing) await landsApi.update(editing.id, payload);
-      else await landsApi.create(payload);
+      const response = editing
+        ? await landsApi.update(editing.id, payload)
+        : await landsApi.create(payload);
+      const savedLand = response && response.data ? response.data : null;
       await refresh();
+      if (!editing && savedLand) setActiveLandId(savedLand.id);
       success(editing ? t("common.saved") : t("lands.saved"));
       setEditorOpen(false);
+      navigate("/dashboard");
     } catch (err) {
       toastError(errorMessage(err, t));
     } finally {
@@ -280,8 +294,8 @@ export default function LandManagement() {
 
       {editorOpen && (
         <div className="fixed inset-0 z-[950] flex items-start justify-center overflow-y-auto bg-leaf-900/50 p-4 backdrop-blur-sm sm:items-center">
-          <div className="my-6 w-full max-w-3xl rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-leaf-100 px-5 py-4">
+          <div className="my-6 flex max-h-[calc(100vh-2rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div className="flex shrink-0 items-center justify-between border-b border-leaf-100 px-5 py-4">
               <h2 className="text-lg font-bold text-leaf-900">
                 {editing ? t("lands.editLand") : t("lands.addLand")}
               </h2>
@@ -295,7 +309,8 @@ export default function LandManagement() {
               </button>
             </div>
 
-            <form className="space-y-4 px-5 py-5" onSubmit={handleSubmit} noValidate>
+            <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit} noValidate>
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t("lands.landName")} error={errors.land_name}>
                   <input className="input" value={form.land_name} onChange={(e) => update("land_name", e.target.value)} />
@@ -457,12 +472,13 @@ export default function LandManagement() {
                 )}
               </div>
 
-              <div className="flex flex-col-reverse gap-2 border-t border-leaf-100 pt-4 sm:flex-row sm:justify-end">
+              </div>
+              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-leaf-100 p-4 sm:flex-row sm:justify-end">
                 <button type="button" className="btn-secondary" onClick={() => setEditorOpen(false)}>
                   {t("common.cancel")}
                 </button>
                 <button type="submit" className="btn-primary" disabled={saving}>
-                  {saving ? t("common.saving") : t("common.save")}
+                  {saving ? t("common.saving") : t("common.saveLand")}
                 </button>
               </div>
             </form>
@@ -500,11 +516,12 @@ function Detail({ label, value }) {
 }
 
 function Field({ label, error, children }) {
+  const { t } = useTranslation();
   return (
-    <div>
+    <div data-invalid={error ? "true" : undefined} className={error ? "field-invalid" : ""}>
       <label className="label">{label}</label>
       {children}
-      {error && <p className="mt-1 text-xs font-medium text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-red-600">{t(error)}</p>}
     </div>
   );
 }

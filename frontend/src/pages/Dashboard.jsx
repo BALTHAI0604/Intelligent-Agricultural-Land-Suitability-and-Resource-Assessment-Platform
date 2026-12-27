@@ -1,5 +1,5 @@
 ﻿import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   LandPlot,
@@ -50,6 +50,7 @@ const levelToScore = { low: 30, medium: 65, high: 90 };
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const lang = i18n.language === "en" ? "en" : "ta";
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -109,10 +110,16 @@ export default function Dashboard() {
         title={`${t("dashboard.greeting")}, ${user?.full_name?.split(" ")[0] || ""}`}
         subtitle={t("dashboard.subtitle")}
         actions={
-          <button type="button" className="btn-secondary" onClick={load}>
-            <RefreshCw className="h-4 w-4" />
-            {t("common.refresh")}
-          </button>
+          <>
+            <button type="button" className="btn-secondary" onClick={() => navigate("/soil")}>
+              <FlaskConical className="h-4 w-4" />
+              {t("home.analyze")}
+            </button>
+            <button type="button" className="btn-secondary" onClick={load}>
+              <RefreshCw className="h-4 w-4" />
+              {t("common.refresh")}
+            </button>
+          </>
         }
       />
 
