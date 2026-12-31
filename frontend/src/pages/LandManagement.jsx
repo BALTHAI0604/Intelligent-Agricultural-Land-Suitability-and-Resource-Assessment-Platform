@@ -151,7 +151,8 @@ export default function LandManagement() {
       if (!editing && savedLand) setActiveLandId(savedLand.id);
       success(editing ? t("common.saved") : t("lands.saved"));
       setEditorOpen(false);
-      navigate("/dashboard");
+      // After registering a new land, move to the next step (Soil Analysis).
+      navigate(editing ? "/dashboard" : "/soil");
     } catch (err) {
       toastError(errorMessage(err, t));
     } finally {
