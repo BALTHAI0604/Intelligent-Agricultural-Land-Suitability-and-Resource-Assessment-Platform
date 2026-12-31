@@ -157,6 +157,16 @@ export const cropsApi = {
   create: (landId, payload = {}) => api.post(`/lands/${landId}/crop-recommendations`, payload),
 };
 
+export const plantsApi = {
+  catalog: (params = {}) => api.get("/plants", { params }),
+  categories: () => api.get("/plants/categories"),
+  get: (plantKey) => api.get(`/plants/${plantKey}`),
+  systemInfo: () => api.get("/plant-system-info"),
+  recommend: (landId, payload = {}) => api.post(`/lands/${landId}/plant-recommendations`, payload),
+  check: (landId, plantKey, payload = {}) =>
+    api.post(`/lands/${landId}/plants/${plantKey}/suitability`, payload),
+};
+
 export const suitabilityApi = {
   list: (landId) => api.get(`/lands/${landId}/suitability-assessments`),
   create: (landId, payload = {}) => api.post(`/lands/${landId}/suitability-assessments`, payload),

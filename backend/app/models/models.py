@@ -186,6 +186,43 @@ class SuitabilityAssessment(TimestampMixin, Base):
     land = relationship("Land", back_populates="suitability_assessments")
 
 
+class Plant(TimestampMixin, Base):
+    """Expandable bilingual plant catalog with documented agronomic ranges."""
+
+    __tablename__ = "plants"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    plant_key: Mapped[str] = mapped_column(String(100), unique=True, index=True, nullable=False)
+    name_en: Mapped[str] = mapped_column(String(150), nullable=False)
+    name_ta: Mapped[str] = mapped_column(String(200), nullable=False)
+    scientific_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    category: Mapped[str] = mapped_column(String(50), index=True, nullable=False)
+    description_en: Mapped[str] = mapped_column(Text, nullable=False)
+    description_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    soil_en: Mapped[str] = mapped_column(Text, nullable=False)
+    soil_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    soil_types: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    ph: Mapped[list] = mapped_column(JSON, nullable=False)
+    temp_c: Mapped[list] = mapped_column(JSON, nullable=False)
+    humidity_pct: Mapped[list] = mapped_column(JSON, nullable=False)
+    rainfall_mm: Mapped[list] = mapped_column(JSON, nullable=False)
+    nutrients: Mapped[dict] = mapped_column(JSON, nullable=False)
+    water_need: Mapped[str] = mapped_column(String(30), nullable=False)
+    water_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    water_en: Mapped[str] = mapped_column(Text, nullable=False)
+    water_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    season_en: Mapped[str] = mapped_column(Text, nullable=False)
+    season_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    season_codes: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    elevation_m: Mapped[list] = mapped_column(JSON, nullable=False)
+    slope_max_deg: Mapped[float] = mapped_column(Float, nullable=False)
+    guidance_en: Mapped[str] = mapped_column(Text, nullable=False)
+    guidance_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    data_source_en: Mapped[str] = mapped_column(Text, nullable=False)
+    data_source_ta: Mapped[str] = mapped_column(Text, nullable=False)
+    ml_supported: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+
 class Report(TimestampMixin, Base):
     __tablename__ = "reports"
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Other Regional Crops">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e6f1dc"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+  <rect width="160" height="120" rx="14" fill="url(#g)"/>
+  <ellipse cx="80" cy="104" rx="46" ry="7" fill="#5f8f3e" opacity=".16"/>
+  <path d="M80 100 C80 78 78 58 72 34" stroke="#5f8f3e" stroke-width="3" fill="none"/>
+        <path d="M76 68 C56 66 46 50 52 38 C68 38 78 50 76 68Z" fill="#5f8f3e" opacity=".9"/>
+        <path d="M78 52 C98 50 110 34 104 22 C88 22 78 34 78 52Z" fill="#5f8f3e" opacity=".78"/>
+        <path d="M72 38 C60 30 56 18 64 12 C74 16 78 28 72 38Z" fill="#5f8f3e" opacity=".85"/>
+  <text x="80" y="114" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#5f8f3e" opacity=".85">Other Regional Crops</text>
+</svg>

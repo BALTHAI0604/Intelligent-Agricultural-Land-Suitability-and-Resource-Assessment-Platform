@@ -49,6 +49,26 @@ def model_info() -> dict:
     }
 
 
+def predict_probabilities(features: dict[str, float]) -> dict[str, float]:
+    """Return closed-set Random Forest class probabilities keyed by crop label.
+
+    Probabilities are only meaningful for the 22 classes in the public training
+    dataset; the hybrid engine gates them against agronomic suitability rules
+    and the crop's training distribution before using them for ranking.
+    """
+    model, metadata = _load()
+    order = metadata["features"]
+    values = []
+    for feature in order:
+        value = features.get(feature)
+        if value is None:
+            raise ValueError(f"Missing required feature: {feature}")
+        values.append(float(value))
+    X = pd.DataFrame([values], columns=order)
+    probabilities = model.predict_proba(X)[0]
+    return {str(label): float(prob) for label, prob in zip(model.classes_, probabilities)}
+
+
 def predict_top3(features: dict[str, float], top_n: int = 3) -> dict:
     model, metadata = _load()
     order = metadata["features"]

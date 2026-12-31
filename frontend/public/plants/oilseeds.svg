@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Oilseeds">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f9efd0"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+  <rect width="160" height="120" rx="14" fill="url(#g)"/>
+  <ellipse cx="80" cy="104" rx="46" ry="7" fill="#c79a2e" opacity=".16"/>
+  <path d="M80 100 C80 80 80 62 80 48" stroke="#c79a2e" stroke-width="3" fill="none"/>
+        <ellipse cx="80" cy="38" rx="10" ry="14" fill="#c79a2e"/>
+        <circle cx="62" cy="62" r="6" fill="#c79a2e" opacity=".8"/><circle cx="98" cy="62" r="6" fill="#c79a2e" opacity=".8"/>
+        <circle cx="62" cy="80" r="5" fill="#c79a2e" opacity=".65"/><circle cx="98" cy="80" r="5" fill="#c79a2e" opacity=".65"/>
+  <text x="80" y="114" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#c79a2e" opacity=".85">Oilseeds</text>
+</svg>

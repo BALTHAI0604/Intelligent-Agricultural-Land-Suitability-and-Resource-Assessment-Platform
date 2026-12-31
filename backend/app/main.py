@@ -13,8 +13,9 @@ from sqlalchemy import text
 
 from .config import settings
 from .database import engine
-from .routers import auth, climate, crops, dashboard, guidance, history, lands, meta, reports, soil, suitability, water
+from .routers import auth, climate, crops, dashboard, guidance, history, lands, meta, plants, reports, soil, suitability, water
 from .services.ml import ModelUnavailable, model_info
+from .services.plant_catalog import seed_plants
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("agriculture")
@@ -28,7 +29,9 @@ async def lifespan(app: FastAPI):
         from . import models  # noqa: F401
 
         Base.metadata.create_all(bind=engine)
-        logger.info("Database tables verified.")
+        with engine.begin() as connection:
+            seeded = seed_plants(connection)
+        logger.info("Database tables verified; plant catalog seeded: %s entries.", seeded)
     except Exception as exc:  # pragma: no cover - startup diagnostics
         logger.warning("Could not verify database tables: %s", exc)
     try:
@@ -123,6 +126,7 @@ for router in (
     climate.router,
     water.router,
     crops.router,
+    plants.router,
     suitability.router,
     dashboard.router,
     history.router,

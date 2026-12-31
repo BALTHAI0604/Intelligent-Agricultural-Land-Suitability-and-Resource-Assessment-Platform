@@ -21,7 +21,8 @@ A bilingual (Tamil / English), full-stack decision-support platform for farmers,
 | Item | URL / Status |
 | --- | --- |
 | GitHub repository | https://github.com/BALTHAI0604/Intelligent-Agricultural-Land-Suitability-and-Resource-Assessment-Platform |
-| Live frontend (React) | https://frontend-production-9d0cf853.up.railway.app |
+| **Live frontend (React, primary URL)** | **https://intelligent-agricultural-land-suitability.up.railway.app** |
+| Live frontend (legacy URL, kept active) | https://frontend-production-9d0cf853.up.railway.app |
 | Live backend API (FastAPI) | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api |
 | Swagger docs | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/docs |
 | Health check | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api/health |
@@ -52,17 +53,17 @@ A bilingual (Tamil / English), full-stack decision-support platform for farmers,
 
 **Abstract:** A bilingual (Tamil/English), full-stack decision-support platform that combines a real Random Forest crop model, explainable rule-based land suitability scoring, live weather data, GIS land records and downloadable PDF reports.
 
-**Main idea:** Farmers and agricultural officers can register, record land and field data, run soil/climate/water/crop/suitability analyses, and act on real, user-specific results in their preferred language.
+**Main idea:** Farmers and agricultural officers can register, record land and field data, run soil/climate/water/plant/suitability analyses, and act on real, user-specific results in their preferred language.
 
 **Domain:** Agriculture, crop recommendation, soil fertility, climate and water resource assessment, GIS mapping and farmer decision support.
 
 **Problem statement:** Farmers in Tamil Nadu and across India record scattered land, soil, climate, water and crop data in paper registers or scattered apps. Common problems are: (1) no single place to keep land records with coordinates, area and soil/irrigation details; (2) no trustworthy crop advice — suitability rules and a real Random Forest model exist but are not combined into one explainable result per land; (3) no live weather linkage, so climate and water assessments are manual guesses; (4) no farmer-facing reports or guidance in their own language; (5) no way to compare assessments or keep an auditable history.
 
-**Proposed solution:** A bilingual (Tamil/English) web platform with JWT-secured accounts, per-user land records, rule-based soil/climate/water/suitability scoring, a real scikit-learn Random Forest crop model, live Open-Meteo weather, Leaflet/OpenStreetMap GIS, a farmer dashboard, assessment history, bilingual PDF reports and a guidance library — all driven by real computed values, never fabricated ones.
+**Proposed solution:** A bilingual (Tamil/English) web platform with JWT-secured accounts, per-user land records, rule-based soil/climate/water/suitability scoring, a real scikit-learn Random Forest crop model combined with documented crop-specific agronomic rules in a 95-plant catalog, live Open-Meteo weather, Leaflet/OpenStreetMap GIS, a farmer dashboard, assessment history, bilingual PDF reports and a guidance library — all driven by real computed values, never fabricated ones.
 
 **Objectives:**
-- Provide real ML crop predictions (no fabricated results).
-- Keep suitability scoring separate from ML and clearly documented.
+- Provide real ML crop predictions and clearly separate ML-supported from rule-based-only plants (no fabricated results).
+- Keep suitability scoring explainable and separate from classification confidence.
 - Support Tamil and English for static, dynamic and backend-generated content.
 - Preserve user data isolation and secure JWT authentication.
 - Generate bilingual PDFs with correct Tamil text shaping.
@@ -78,8 +79,8 @@ A bilingual (Tamil / English), full-stack decision-support platform for farmers,
 | Languages | Tamil (default) and English |
 | Frontend | React 18 + Vite 5 + Tailwind CSS 3 + React Router 6 + Recharts + react-leaflet |
 | Backend | FastAPI + SQLAlchemy 2 + Pydantic 2 + PyJWT + bcrypt |
-| Database | PostgreSQL (9 tables, Alembic migration included) |
-| Machine learning | scikit-learn RandomForestClassifier (22 crops, 7 features) |
+| Database | PostgreSQL (10 tables, Alembic migrations included) |
+| Machine learning | scikit-learn RandomForestClassifier (22 trained crops, 7 features) + agronomic rules for 95 catalog plants |
 | Weather | Open-Meteo live forecast API (with explicit source and timestamp) |
 | Reports | Server-rendered HTML → PDF with Playwright and embedded Noto Sans Tamil |
 | Tests | pytest (backend/API/PDF) and Vitest (frontend/i18n) |
@@ -98,7 +99,7 @@ Tamil Nadu is used as a **regional convenience** for district lists and Tamil-la
 - **Soil assessment** from farmer-entered soil-test values (N, P, K, pH, moisture, organic carbon, soil type) with fertility score, nutrient findings and bilingual suggestions.
 - **Climate assessment** with live Open-Meteo weather or manual values. Source, fetch time and the fact that weather is not a long-term climate record are shown.
 - **Water assessment** combining reported availability, irrigation source, irrigation method, rainfall and soil moisture into a score and shortage-risk level.
-- **Crop recommendation** from the trained Random Forest model, showing the top 3 crops with model probabilities, crop notes, season, water need and model metadata.
+- **AI Plant & Crop Recommendation (hybrid):** up to 10 genuinely suitable plants from an expandable 95-plant bilingual catalog across 14 categories (cereals, millets, pulses, vegetables, fruits, oilseeds, commercial, plantation, spices, medicinal, flowering, trees, fodder, other). **22 plants are ML-supported** (Random Forest probability influences ranking only when the land's soil/climate is in the model's training distribution); **73 plants are rule-based only** and are explicitly labelled as such, never shown as ML predictions. Each result shows suitability score, bilingual reason, season, water/soil requirements, growing instructions and limiting factors. Includes a searchable “View All Plants” catalog and a per-plant suitability check against a registered land. Language switching never changes ranking (all payloads carry both English and Tamil text).
 - **Land suitability** as a separate, explainable rule-based score with category, weighted breakdown, limitations, improvements and per-crop feature profile.
 - **GIS map** with OpenStreetMap tiles, markers, click-to-pick coordinates and suitability categories.
 - **History** of every assessment, filterable by land.
@@ -111,7 +112,7 @@ Tamil Nadu is used as a **regional convenience** for district lists and Tamil-la
 - Per-user data isolation on every land and assessment endpoint.
 - Request validation with readable field errors.
 - Central error handling and CORS configuration.
-- Alembic initial migration for all 9 tables.
+- Alembic migrations for all 10 tables (including the additive `plants` catalog migration) with idempotent seeding.
 - Backend and frontend automated tests.
 - Windows-friendly setup instructions and deployment configs for Railway.
 
@@ -122,7 +123,7 @@ Tamil Nadu is used as a **regional convenience** for district lists and Tamil-la
 3. Soil Analysis — N/P/K, pH, moisture, organic carbon, fertility score, nutrient findings and bilingual suggestions.
 4. Climate Analysis — Open-Meteo live data or manual entry, source and timestamp, suitability.
 5. Water Resource Assessment — availability, irrigation source/method, rainfall, soil moisture, score and shortage-risk level.
-6. AI Crop Recommendation — real Random Forest predictions, top three crops, model metadata and unsupported crops.
+6. AI Plant & Crop Recommendation — hybrid Random Forest + agronomic rules over an expandable 95-plant catalog (22 ML-supported, 73 rule-based-only), up to 10 suitable plants, catalog search/filter, specific-plant suitability check and bilingual guidance.
 7. Land Suitability — separate rule-based score, categories, breakdown, limitations and improvements.
 8. GIS Mapping — Leaflet/OpenStreetMap, markers, click-to-pick coordinates, optional boundary and suitability colors.
 9. Farmer Dashboard — user-specific stats, charts and real records.
@@ -181,17 +182,19 @@ Detailed architecture, ER diagram, algorithms and test evidence are in [`docs/pr
 ```text
 Agriculture_Platform/
 ├── backend/
-│   ├── alembic/                  # migration environment + initial schema
+│   ├── alembic/                  # migration environment + schema versions
 │   ├── app/
 │   │   ├── assets/fonts/         # Noto Sans Tamil for PDF reports
+│   │   ├── data/                 # plants_seed.json (95 bilingual plants)
 │   │   ├── ml_model/             # trained model + metadata (committed)
-│   │   ├── models/               # 9 SQLAlchemy ORM models
+│   │   ├── models/               # 10 SQLAlchemy ORM models
 │   │   ├── routers/              # auth, lands, soil, climate, water, crops,
-│   │   │                         # suitability, dashboard, history, reports,
-│   │   │                         # guidance, meta
+│   │   │                         # plants, suitability, dashboard, history,
+│   │   │                         # reports, guidance, meta
 │   │   ├── schemas/              # Pydantic request/response models
 │   │   ├── services/             # ML, soil, climate, water, suitability,
-│   │   │                         # guidance, summary and PDF logic
+│   │   │                         # plant_catalog, plant_context,
+│   │   │                         # plant_recommendation, guidance, summary, PDF
 │   │   ├── config.py             # environment settings
 │   │   ├── database.py
 │   │   ├── errors.py
@@ -212,6 +215,7 @@ Agriculture_Platform/
 │   └── screenshots/              # README screenshots (home, dashboard, land management)
 ├── frontend/
 │   ├── public/
+│   │   └── plants/               # 14 local category SVG illustrations
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
@@ -265,9 +269,21 @@ Agriculture_Platform/
 ### Crops supported by the model
 apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, watermelon.
 
-**Not in the model:** sugarcane, groundnut, finger millet. The UI lists them as unsupported instead of inventing predictions.
+**Training-distribution caveat:** the dataset uses seasonal rainfall totals (roughly 50–180 mm), while live Open-Meteo rainfall is a 7-day value. A 7-day rainfall reading is therefore **never** treated as a seasonal total; irrigation and water records drive water adequacy. ML probabilities are used only for crops whose soil/climate features fall within the learned per-crop training range (`_ml_in_distribution`), and only as a capped additive ranking boost. This prevents off-distribution real land inputs from collapsing onto nearest training clusters (the root cause of repetitive Coffee/Apple output).
 
-### Explainable suitability (separate from ML)
+### Hybrid AI Plant & Crop Recommendation system
+
+| Count | Meaning |
+| --- | --- |
+| **95** | Total bilingual plants in the expandable PostgreSQL `plants` catalog (14 categories) |
+| **22** | **ML-supported plants** — present in the Random Forest training dataset; RF probability may influence ranking only when the land is in-distribution |
+| **73** | **Rule-based-only plants** — assessed with documented, crop-specific agronomic ranges (TNAU/ICAR/FAO-style general guidelines) and irrigation/season/elevation/slope checks; explicitly labelled "rule-based", never presented as ML predictions |
+
+Category breakdown: cereals 5, millets 7, pulses 9, vegetables 14, fruits 14, oilseeds 6, commercial 4, plantation 6, spices 7, medicinal 5, flowering 5, trees 5, fodder 4, other 4.
+
+The catalog is stored in `plants` and seeded idempotently from `backend/app/data/plants_seed.json`; adding a new plant is a data addition, not a model retrain. Rule-based suitability uses weighted component scores for pH, temperature, humidity, rainfall, N/P/K, soil type, water supply, slope, elevation and season, with a minimum suitable score of 74 and critical-factor thresholds. Suitability scores are **agronomic rule scores**, not ML probabilities, and no accuracy figure is claimed for the rule-based portion.
+
+### Explainable standalone land suitability (separate from ML)
 - Weights: **soil 35%**, **climate 30%**, **water 25%**, **geography 10%**.
 - Categories: **S1 ≥ 80**, **S2 ≥ 65**, **S3 ≥ 50**, **N < 50**.
 - Comparison uses real per-crop quantiles (p10–p90) learned from the training data.
@@ -284,17 +300,18 @@ apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidne
 
 ## 8. Database schema
 
-Nine tables with foreign keys and timestamps:
+Ten tables with foreign keys and timestamps:
 
 1. `users`
 2. `lands`
 3. `soil_assessments`
 4. `climate_assessments`
 5. `water_assessments`
-6. `crop_recommendations`
+6. `crop_recommendations` (retains legacy `recommended_crops.crops` for dashboard/history/PDF compatibility)
 7. `suitability_assessments`
 8. `reports`
 9. `user_preferences`
+10. `plants` (expandable bilingual catalog with agronomic ranges and `ml_supported` flag)
 
 All land child tables reference `lands.id` with `ON DELETE CASCADE`. Every query filters by the authenticated user.
 
@@ -449,7 +466,7 @@ erDiagram
 
 ## 9. API overview
 
-Base URL: `/api` — interactive docs: `http://127.0.0.1:8000/docs`
+Base URL: `/api` — interactive docs: `http://127.0.0.1:8000/docs` (production: `https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/docs`)
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -467,7 +484,13 @@ Base URL: `/api` — interactive docs: `http://127.0.0.1:8000/docs`
 | GET/POST | `/lands/{id}/water-assessments` | Water history/create |
 | GET | `/crops/catalog` | Supported crops |
 | GET | `/model-info` | Metrics and metadata |
-| GET/POST | `/lands/{id}/crop-recommendations` | Crop history/predict |
+| GET | `/plants` | Search/filter the 95-plant catalog (`search`, `category`, `ml_supported`, `limit`, `offset`) |
+| GET | `/plants/categories` | Bilingual categories with counts and ML/rule totals |
+| GET | `/plants/{plant_key}` | Single plant details (EN/TA) |
+| GET | `/plant-system-info` | ML availability and real ML-vs-rule-based counts |
+| GET/POST | `/lands/{id}/crop-recommendations` | Legacy crop history/predict |
+| POST | `/lands/{id}/plant-recommendations` | Hybrid recommendation (up to 10 suitable plants, EN/TA payload) |
+| POST | `/lands/{id}/plants/{plant_key}/suitability` | Check one specific plant against a registered land |
 | GET/POST | `/lands/{id}/suitability-assessments` | Suitability history/score |
 | GET | `/dashboard` | User dashboard data |
 | GET | `/history` | Combined assessment history |
@@ -579,7 +602,7 @@ cd C:\Users\Balthai\chatbots\Agriculture_Platform\frontend
 ```
 
 ### Verified results in this build
-- Backend: **17 passed, 1 skipped** (PDF test skipped unless enabled); PDF test passes with `RUN_PDF_TEST=1`.
+- Backend: **20 passed, 1 skipped** (PDF test skipped unless enabled); PDF test passes with `RUN_PDF_TEST=1`.
 - Frontend: **5 passed** across 2 test files (translation key parity, no empty strings, instant language switching, title translation).
 - Production build: **succeeded** (Vite, 2,337 modules).
 - Browser end-to-end: register → add land → soil → climate → water → crop recommendation → suitability → report creation → PDF download; `/history` showed all 5 records in Tamil and English. Tamil PDF verified as `%PDF-1.4`, 3 pages, 642,151 bytes with Tamil text present. English PDF verified as `%PDF-1.4`, 2 pages, 376,158 bytes with the project title and limitations present.
@@ -601,8 +624,10 @@ A complete step-by-step guide is in [`docs/deployment_guide.md`](docs/deployment
 ### Live production (verified)
 
 - **GitHub:** https://github.com/BALTHAI0604/Intelligent-Agricultural-Land-Suitability-and-Resource-Assessment-Platform
-- **Frontend:** https://frontend-production-9d0cf853.up.railway.app
+- **Frontend (primary, project-based):** https://intelligent-agricultural-land-suitability.up.railway.app — HTTPS/TLS 1.3, Let's Encrypt `*.up.railway.app` certificate, no browser security warnings.
+- **Frontend (legacy, retained):** https://frontend-production-9d0cf853.up.railway.app
 - **Backend API:** https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api
+- **CORS allowed origins:** both frontend URLs above (set via backend `CORS_ORIGINS`).
 - **Swagger:** https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/docs
 - **Health:** `GET /api/health` returns `status=ok`, `database=ok`, model available (22 classes, accuracy 0.993182).
 - **PostgreSQL:** Railway Postgres service connected; backend uses `DATABASE_URL` (internal Railway URL). Status Online.
@@ -625,8 +650,9 @@ A complete step-by-step guide is in [`docs/deployment_guide.md`](docs/deployment
 
 ## 14. Limitations
 
-- Crop recommendations are limited to the 22 crops in the public dataset; sugarcane, groundnut and finger millet are not supported.
-- The model was trained on a clean educational dataset, so the high test accuracy is not a field-performance guarantee.
+- Only **22 of the 95 catalog plants** have labelled Random Forest training data; the other **73 are rule-based-only** and are explicitly marked as such. They are assessed using general published agronomic ranges (TNAU/ICAR/FAO-style guidelines), not local field trials or a trained classifier, and no ML accuracy is claimed for them.
+- The model was trained on a clean, balanced educational dataset (100 rows per crop), with seasonal rainfall totals; live 7-day rainfall is not treated as seasonal, and off-distribution inputs do not receive an ML ranking boost. High test accuracy (0.9932) is not a field-performance guarantee.
+- Plants outside the 95-entry catalog, local landraces, and region-specific pest/disease or market factors are not covered; missing data is reported rather than invented.
 - Soil analysis depends on farmer-entered soil-test values; without a test, values are estimates.
 - Weather is live forecast data, not a long-term climate norm, and Open-Meteo availability depends on network access.
 - Suitability is a rule-based decision-support index, not a laboratory land-capability classification.
@@ -639,7 +665,7 @@ A complete step-by-step guide is in [`docs/deployment_guide.md`](docs/deployment
 
 ## 15. Future work
 
-- Add more crops and region-specific datasets, especially Tamil Nadu staples.
+- Expand the `plants` catalog with additional verified regional crops and locally validated agronomic ranges; retrain the ML model only when reliable labelled field data exists for new classes.
 - Train and compare additional models (XGBoost, gradient boosting) with field-collected data.
 - Add soil-test OCR and offline-first mobile support.
 - Integrate groundwater and canal release data.
@@ -652,6 +678,7 @@ A complete step-by-step guide is in [`docs/deployment_guide.md`](docs/deployment
 ## 16. Credits
 
 - Crop dataset: Harvestify / Kaggle community distribution (see `dataset/README.md`).
+- Rule-based plant ranges: general published agronomic guidance (TNAU/ICAR/FAO-style), documented per plant in `backend/app/data/plants_seed.json`.
 - Weather: [Open-Meteo](https://open-meteo.com/).
 - Maps: [OpenStreetMap](https://www.openstreetmap.org/) contributors.
 - Tamil font: Noto Sans Tamil (SIL Open Font License, see `backend/app/assets/fonts/OFL.txt`).

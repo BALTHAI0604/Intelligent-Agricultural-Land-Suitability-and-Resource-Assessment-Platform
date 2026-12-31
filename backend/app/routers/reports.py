@@ -106,9 +106,20 @@ def _ensure_assessment_chain(db: Session, land: Land) -> tuple[CropRecommendatio
             metadata = model_metadata()
         except ModelUnavailable as exc:
             raise api_error(status.HTTP_503_SERVICE_UNAVAILABLE, "MODEL_UNAVAILABLE", str(exc)) from exc
-        top_crop = ((recommendation.recommended_crops or {}).get("crops") or [{}])[0].get("crop")
+        crop_entries = (recommendation.recommended_crops or {}).get("crops") or []
+        top_crop = next(
+            (entry.get("crop") for entry in crop_entries if entry.get("crop") in metadata["crop_profiles"]),
+            None,
+        )
         if not top_crop:
-            raise api_error(status.HTTP_400_BAD_REQUEST, "NO_CROP_SELECTED", "No crop is available for assessment.")
+            # Hybrid/legacy payload without an ML-trained crop: use the model's
+            # top class only for the separate suitability assessment chain.
+            features = {
+                "N": soil.nitrogen, "P": soil.phosphorus, "K": soil.potassium,
+                "temperature": climate.temperature, "humidity": climate.humidity,
+                "ph": soil.ph, "rainfall": climate.rainfall,
+            }
+            top_crop = predict_top3(features)["crops"][0]["crop"]
         computed = assess_suitability(
             crop_key=str(top_crop),
             soil={

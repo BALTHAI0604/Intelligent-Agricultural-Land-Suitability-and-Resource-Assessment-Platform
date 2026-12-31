@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Pulses">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8f3d8"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+  <rect width="160" height="120" rx="14" fill="url(#g)"/>
+  <ellipse cx="80" cy="104" rx="46" ry="7" fill="#7aa344" opacity=".16"/>
+  <path d="M80 98 C80 74 78 55 72 38" stroke="#7aa344" stroke-width="3" fill="none"/>
+        <path d="M72 38 C60 44 58 66 72 78 C86 66 84 44 72 38Z" fill="#7aa344" opacity=".85"/>
+        <circle cx="72" cy="54" r="3.5" fill="#fff"/><circle cx="72" cy="65" r="3.5" fill="#fff"/>
+  <text x="80" y="114" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#7aa344" opacity=".85">Pulses</text>
+</svg>
