@@ -3,8 +3,11 @@ FROM node:20-slim
 
 WORKDIR /app
 
-# VITE_API_URL is provided as a service variable; Railway makes service
-# variables available during the build, so Vite inlines it automatically.
+# Vite statically replaces VITE_* variables at build time.
+# The value matches the VITE_API_URL service variable; it is also used as
+# the ARG default so builds that do not inject the variable still work.
+ARG VITE_API_URL=https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api
+ENV VITE_API_URL=$VITE_API_URL
 
 # Install dependencies first (better layer caching).
 COPY package.json package-lock.json ./
