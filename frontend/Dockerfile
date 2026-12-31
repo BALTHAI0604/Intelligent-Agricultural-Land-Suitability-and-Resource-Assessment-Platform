@@ -3,9 +3,8 @@ FROM node:20-slim
 
 WORKDIR /app
 
-# VITE_API_URL is inlined at build time; pass it as a build arg.
-ARG VITE_API_URL
-ENV VITE_API_URL=$VITE_API_URL
+# VITE_API_URL is provided as a service variable; Railway makes service
+# variables available during the build, so Vite inlines it automatically.
 
 # Install dependencies first (better layer caching).
 COPY package.json package-lock.json ./
