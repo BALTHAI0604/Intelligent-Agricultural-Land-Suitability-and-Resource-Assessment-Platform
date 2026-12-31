@@ -16,6 +16,17 @@ A bilingual (Tamil / English), full-stack decision-support platform for farmers,
 | 📄 PDF | Playwright + Chromium, embedded Noto Sans Tamil |
 | 🌐 i18n | Tamil (default) and English with instant switching |
 
+### Live deployment (Railway, verified)
+
+| Item | URL / Status |
+| --- | --- |
+| GitHub repository | https://github.com/BALTHAI0604/Intelligent-Agricultural-Land-Suitability-and-Resource-Assessment-Platform |
+| Live frontend (React) | https://frontend-production-9d0cf853.up.railway.app |
+| Live backend API (FastAPI) | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api |
+| Swagger docs | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/docs |
+| Health check | https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api/health |
+| PostgreSQL | Connected (Railway Postgres service `c71f2134-...`, status Online, volume attached; backend health reports `"database":"ok"`) |
+
 ### Screenshots
 
 | Home | Farmer Dashboard (English) | Land Management (English) | Farmer Dashboard (Tamil) |
@@ -587,7 +598,16 @@ A complete step-by-step guide is in [`docs/deployment_guide.md`](docs/deployment
 
 > Railway instances spin down when idle, so the first request may take a few seconds. PDF generation needs a Chromium browser; install Playwright Chromium in the backend service image or set `BROWSER_EXECUTABLE` to an installed browser.
 
-The live website URL is the **frontend service's `*.up.railway.app` URL** shown in the Railway service settings; it is not hardcoded in this repository.
+### Live production (verified)
+
+- **GitHub:** https://github.com/BALTHAI0604/Intelligent-Agricultural-Land-Suitability-and-Resource-Assessment-Platform
+- **Frontend:** https://frontend-production-9d0cf853.up.railway.app
+- **Backend API:** https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/api
+- **Swagger:** https://intelligent-agricultural-land-suitability-and-re-production.up.railway.app/docs
+- **Health:** `GET /api/health` returns `status=ok`, `database=ok`, model available (22 classes, accuracy 0.993182).
+- **PostgreSQL:** Railway Postgres service connected; backend uses `DATABASE_URL` (internal Railway URL). Status Online.
+
+**Build-fix note (Railway "Railpack failed to prepare the build"):** The original failure was caused by the default Railpack builder being used against the monorepo root. Fixed by configuring each service to use its existing Dockerfile with the correct root directory (`frontend` / `backend`) via `serviceInstanceUpdate` (rootDirectory + dockerfilePath). Backend Dockerfile also updated to install Playwright Chromium system dependencies explicitly (the Debian-slim `--with-deps` fallback broke on stale Ubuntu package names). Frontend Dockerfile bakes `VITE_API_URL` as an `ARG`+`ENV` so Vite inlines the production API URL at build time. No `railway.toml` files were added.
 
 ---
 
